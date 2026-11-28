@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LwwConj47.chi2DiagPoly_u23_calibration",
+    "LwwConj47.chi2DiagPoly_logConcave_of_rank_le_three",
+    "LwwConj47.chi2DiagPoly_strictly_logConcave_of_rank_two_three",
+    "LwwConj47.exists_simple_threeConnected_rank4_chi2_not_logConcave",
+    "LwwConj47.rank4_chi2_logConcavity_ratio_arbitrarily_small",
+    "LwwConj47.exists_simple_rank_ge_four_chi2_not_logConcave"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
