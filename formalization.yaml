@@ -33,7 +33,7 @@ sources:
     authors: ["Gary Lazzaro", "Max Wakefield", "Jason Weiss"]
     year: 2025
     location: "https://arxiv.org/abs/2508.04789"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
     note: >-
       Introduces the k-th chain characteristic polynomial chi_M^k and Conjecture 4.7 on
@@ -49,7 +49,7 @@ sources:
     authors: ["Gergely Berczi", "Basile Coron", "Christopher Eur", "Shiyue Li"]
     year: 2026
     location: "https://arxiv.org/abs/2610.17135"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
     note: >-
       Introduces the hyperplane-coalescence framework used to construct G_{4, 6, q}; BCEL treats
