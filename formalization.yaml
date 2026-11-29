@@ -5,19 +5,20 @@ project:
     Disproof of Lazzaro-Wakefield-Weiss Conjecture 4.7 and Sharp Rank Threshold for Log-Concavity of chi_M^2(t,
     t)
   description: >-
-    Complete end-to-end formalization settling log-concavity of the diagonal second chain characteristic
-    polynomial chi_M^2(t, t) of finite matroids with the exact sharp rank threshold. Proves that chi_M^2(t,
-    t) is strictly sign-alternating and log-concave for every finite matroid of rank <= 3 (strictly log-concave
-    for ranks 2 and 3, including matroids with loops or parallel elements), and disproves log-concavity
-    in every rank r >= 4. At minimal rank 4, constructs the simple, Tutte 3-connected MRD-coalescence
-    matroids G_{4, 6, q} via q-linearized rank-2 MRD codes over F_{q^3} (sharp minimal prime-power witness
-    q = 27 = 3^3 over F_{27} with 14,920,471 elements, and arbitrarily large prime witnesses q = p with
-    log-concavity ratio (coeff 2)^2 / (coeff 1 * coeff 3) < 1 / C for any C). In every rank r >= 4, constructs
-    simple rank-r counterexamples G_{4, 6, p} + U_{r-4, r-4} with arbitrarily small log-concavity ratio.
-    An elementary U_{2,3} calibration check (`chi2DiagPoly_u23_calibration`) is retained as an ancillary
-    check in Solution modules rather than a selected result. Novelty is stated relative to Conjecture
-    4.7 in Lazzaro-Wakefield-Weiss (arXiv:2508.04789) and the cited papers; broader priority across the
-    wider literature is left open.
+    Complete end-to-end Lean 4.35.0 formalization settling log-concavity of the diagonal second chain
+    characteristic polynomial chi_M^2(t, t) of finite matroids with the exact rank threshold. The compared
+    theorems in Challenge.lean establish: (1) universal sign-alternation and log-concavity of chi_M^2(t,
+    t) for every finite matroid of rank <= 3 (and strict log-concavity for ranks 2 and 3, including matroids
+    with loops or parallel elements); (2) existence of a finite, simple, Tutte 3-connected rank-4 matroid
+    violating log-concavity at degree 2; (3) for every C, N : Nat, existence of a finite, simple, Tutte
+    3-connected rank-4 matroid on at least N elements with C * (coeff 2)^2 < coeff 1 * coeff 3; and (4)
+    for every r >= 4 and C : Nat, existence of a finite simple rank-r matroid with C * (coeff 2)^2 < coeff
+    1 * coeff 3. Internally in Solution modules (not part of the compared existential statements in Challenge.lean),
+    the rank-4 and rank-r witnesses are instantiated via MRD-coalescence matroids G_{4, 6, q} (e.g. q
+    = 27 and large primes p) and coloop lifts G_{4, 6, p} + U_{r-4, r-4}. An elementary U_{2,3} calibration
+    check (`chi2DiagPoly_u23_calibration`) is retained as an ancillary check in Solution modules rather
+    than a selected result. Novelty is stated relative to Conjecture 4.7 in Lazzaro-Wakefield-Weiss (arXiv:2508.04789)
+    and the cited papers; broader priority across the wider literature is left open.
   authors:
   - Jacob (@Jac0xb)
   license: Apache-2.0
@@ -75,13 +76,11 @@ related_formalizations: []
 status:
   scope: >-
     Complete end-to-end formalization from Whitney-Oxley rank axioms on Finset alpha and literal subset-chain
-    Definition 1.1 of chi2DiagPoly (no flat-lattice shortcuts in Challenge.lean): proves the flat-lattice
-    Mobius representation (Lemma 3.1, including matroids with loops), universal rank 0..4 formulas, Gram-positivity
-    de Bruijn-Erdos inequality and rank <= 3 (strict) log-concavity, cubic field extension Ext3 and q-linearized
-    rank-2 MRD code partition, Grassmannian q-binomial counts, Tutte 3-connected rank-4 matroids G_{4,
-    6, q} with exact 6-scaled flag f-vector polynomials, Turan failure for all q >= 26 (minimal prime-power
-    witness q = 27 = 3^3), arbitrarily small rank-4 log-concavity ratio, and direct-sum multiplicativity
-    yielding simple rank-r counterexamples for all r >= 4.
+    Definition 1.1 of chi2DiagPoly. Compared Challenge.lean theorems establish universal rank <= 3 (strict
+    for ranks 2-3) log-concavity together with existential, unbounded-cardinality, and arbitrarily-small-ratio
+    disproofs at rank 4 and every rank r >= 4. Internally in Solution modules, the rank >= 4 existentials
+    are witnessed using MRD-coalescence matroids G_{4, 6, q} and direct-sum coloop lifts G_{4, 6, p} +
+    U_{r-4, r-4}.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -133,19 +132,26 @@ alignment:
     module: Challenge
     status: proved
     note: Strict interior Turan inequalities for 1 <= k < 2 * M.rank when 2 <= M.rank <= 3.
-  - source: 'Theorem 2a: Disproof at minimal rank 4 via simple 3-connected G_{4, 6, 27} over F_{27}'
+  - source: 'Theorem 2a: Existence of a simple, 3-connected rank-4 counterexample to Conjecture 4.7'
     lean: LwwConj47.exists_simple_threeConnected_rank4_chi2_not_logConcave
     module: Challenge
     status: proved
-    note: Sharp minimal prime-power witness q = 27 = 3^3 with (coeff 2)^2 < coeff 1 * coeff 3.
-  - source: 'Theorem 2b: Arbitrarily large simple 3-connected rank-4 counterexamples with ratio < 1/C'
+    note: >-
+      Compared existential theorem at rank 4 with (coeff 2)^2 < coeff 1 * coeff 3 (witnessed internally
+      in Solution by G_{4, 6, 27} over F_{27}).
+  - source: 'Theorem 2b: Arbitrarily large simple, 3-connected rank-4 counterexamples with ratio < 1/C'
     lean: LwwConj47.rank4_chi2_logConcavity_ratio_arbitrarily_small
     module: Challenge
     status: proved
-    note: Witnessed by G_{4, 6, p} for primes p >= max(26, N, 134*C + 1).
+    note: >-
+      Compared existential theorem for all C, N : Nat (witnessed internally in Solution by G_{4, 6, p}
+      for sufficiently large primes p; the named family is internal to Solution, not part of the compared
+      statement).
   - source: 'Theorem 3: Simple rank-r counterexamples with ratio < 1/C for every rank r >= 4'
     lean: LwwConj47.exists_simple_rank_ge_four_chi2_not_logConcave
     module: Challenge
     status: proved
-    note: Witnessed by the simple coloop lift G_{4, 6, p} + U_{r-4, r-4} with chi2DiagPoly multiplicativity.
+    note: >-
+      Compared existential theorem for every r >= 4 and C : Nat (witnessed internally in Solution by G_{4,
+      6, p} + U_{r-4, r-4} via chi2DiagPoly multiplicativity).
 acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron).

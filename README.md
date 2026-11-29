@@ -1,6 +1,14 @@
 # Disproof of Lazzaro–Wakefield–Weiss Conjecture 4.7 on Log-Concavity of $\chi_M^2(t, t)$ at Rank 4
 
-Unconditional Lean 4 (`v4.35.0` + Mathlib) formalization settling log-concavity of the diagonal second chain characteristic polynomial $\chi_M^2(t, t)$ of finite matroids and disproving Conjecture 4.7 of Gary Lazzaro, Max Wakefield, and Jason Weiss ([arXiv:2508.04789](https://arxiv.org/abs/2508.04789)). Proves that $\chi_M^2(t, t)$ is strictly sign-alternating and log-concave for every finite matroid of rank $\le 3$ (strictly log-concave for ranks $2$ and $3$), constructs an explicit simple, Tutte $3$-connected rank-$4$ MRD-coalescence family $G_{4,6,q}$ violating log-concavity at $q = 27$ (and with arbitrarily small log-concavity ratio as $q \to \infty$), and extends the counterexamples to every rank $r \ge 4$.
+Unconditional Lean 4 (`v4.35.0` + Mathlib) formalization settling log-concavity of the diagonal second chain characteristic polynomial $\chi_M^2(t, t)$ of finite matroids and disproving Conjecture 4.7 of Gary Lazzaro, Max Wakefield, and Jason Weiss ([arXiv:2508.04789](https://arxiv.org/abs/2508.04789)).
+
+The five compared theorems in `Challenge.lean` establish:
+1. Universal sign-alternation and log-concavity of $\chi_M^2(t, t)$ for every finite matroid of rank $\le 3$, and strict log-concavity for ranks $2$ and $3$.
+2. Existence of a finite, simple, Tutte $3$-connected rank-$4$ matroid violating log-concavity at degree $2$.
+3. For every $C, N \in \mathbb{N}$, existence of a finite, simple, Tutte $3$-connected rank-$4$ matroid on at least $N$ elements with $C \cdot c_2^2 < c_1 c_3$.
+4. For every $r \ge 4$ and $C \in \mathbb{N}$, existence of a finite simple rank-$r$ matroid with $C \cdot c_2^2 < c_1 c_3$.
+
+*Internal `Solution` constructions vs. compared statements:* Inside `Solution` modules, the rank-$4$ and rank-$r$ existentials are witnessed using MRD-coalescence matroids $G_{4,6,q}$ (such as $q = 27$ and large primes $p$) and coloop lifts $G_{4,6,p} \oplus U_{r-4,r-4}$; those named witness constructions are internal to `Solution` rather than part of the compared `Challenge.lean` statements.
 
 *Priority and ancillary checks:* Novelty is stated relative to Conjecture 4.7 in Lazzaro–Wakefield–Weiss ([arXiv:2508.04789](https://arxiv.org/abs/2508.04789)) and the cited references; broader priority across the wider literature is left open. An elementary $U_{2,3}$ calibration check (`LwwConj47.chi2DiagPoly_u23_calibration`) is retained as an ancillary check in `Solution` modules rather than a selected theorem in `comparator.json`.
 
