@@ -14,15 +14,14 @@ Lazzaro, Wakefield, and Weiss (*"Chain characteristic polynomials of matroids"*,
 `χ_M^2(t, t) = ∑_{A₁ ⊆ A₂ ⊆ E} (-1)^{|A₁| + |A₂|} t^{(rk(M) - rk(A₁)) + (rk(M) - rk(A₂))}`.
 
 It states:
-1. Calibration on `U_{2, 3}`: `χ_{U_{2,3}}^2(t, t) = 1 - 3t + 5t^2 - 3t^3 + t^4`.
-2. **Theorem 1 (Exact Lower Rank Threshold):** For every finite matroid `M` of rank `r ≤ 3`,
+1. **Theorem 1 (Exact Lower Rank Threshold):** For every finite matroid `M` of rank `r ≤ 3`,
    `χ_M^2(t, t)` has strictly alternating nonzero coefficients of degrees `0, ..., 2r`, vanishes
    above degree `2r`, and is logarithmically concave everywhere (strictly for `2 ≤ r ≤ 3`).
-3. **Theorem 2 (Disproof of Conjecture 4.7 at Minimal Rank `4`):** Existence of a finite, simple,
+2. **Theorem 2 (Disproof of Conjecture 4.7 at Minimal Rank `4`):** Existence of a finite, simple,
    3-connected rank-4 matroid whose `χ_M^2(t, t)` has strictly alternating coefficients of degrees
    `0, ..., 8` violating log-concavity at degree `2` (`c_6^2 < c_5 * c_7`), and arbitrarily large
    3-connected rank-4 counterexamples with `C * c_6^2 < c_5 * c_7` for every `C : ℕ`.
-4. **Theorem 3 (Failure in Every Rank `r ≥ 4`):** For every `r ≥ 4` and `C : ℕ`, existence of a
+3. **Theorem 3 (Failure in Every Rank `r ≥ 4`):** For every `r ≥ 4` and `C : ℕ`, existence of a
    finite simple rank-`r` matroid whose `χ_M^2(t, t)` has strictly alternating coefficients of
    degrees `0, ..., 2r` with `C * (coeff 2)^2 < (coeff 1) * (coeff 3)`.
 -/
@@ -75,14 +74,6 @@ noncomputable def chi2DiagPoly (M : FinMatroid α) : ℤ[X] :=
       Polynomial.X ^ ((M.rank - M.rk A₁) + (M.rank - M.rk A₂))
 
 end FinMatroid
-
-/-- **Calibration Check:** On `U_{2, 3}`, `χ_M^2(t, t) = 1 - 3t + 5t^2 - 3t^3 + t^4`. -/
-theorem chi2DiagPoly_u23_calibration :
-    ∀ (M : FinMatroid (Fin 3)),
-      (∀ A : Finset (Fin 3), M.rk A = min 2 A.card) →
-      M.chi2DiagPoly =
-        1 - 3 * Polynomial.X + 5 * Polynomial.X ^ 2 - 3 * Polynomial.X ^ 3 + Polynomial.X ^ 4 := by
-  sorry
 
 /-- **Main Theorem 1 (Exact Lower Rank Threshold — Rank `≤ 3` Is Always Log-Concave):**
 For every finite matroid `M` of rank `r ≤ 3`, `χ_M^2(t, t)` has strictly alternating nonzero

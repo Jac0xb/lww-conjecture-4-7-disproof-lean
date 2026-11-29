@@ -1,135 +1,151 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Disproof of Lazzaro-Wakefield-Weiss Conjecture 4.7 and Sharp Rank Threshold for Log-Concavity of chi_M^2(t, t)"
+  name: >-
+    Disproof of Lazzaro-Wakefield-Weiss Conjecture 4.7 and Sharp Rank Threshold for Log-Concavity of chi_M^2(t,
+    t)
   description: >-
-    Complete end-to-end formalization settling log-concavity of the diagonal second chain
-    characteristic polynomial chi_M^2(t, t) of finite matroids with the exact sharp rank threshold.
-    Proves that chi_M^2(t, t) is strictly sign-alternating and log-concave for every finite matroid
-    of rank <= 3 (strictly log-concave for ranks 2 and 3, including matroids with loops or parallel
-    elements), and disproves log-concavity in every rank r >= 4. At minimal rank 4, constructs the
-    simple, Tutte 3-connected MRD-coalescence matroids G_{4, 6, q} via q-linearized rank-2 MRD codes
-    over F_{q^3} (sharp minimal prime-power witness q = 27 = 3^3 over F_{27} with 14,920,471
-    elements, and arbitrarily large prime witnesses q = p with log-concavity ratio
-    (coeff 2)^2 / (coeff 1 * coeff 3) < 1 / C for any C). In every rank r >= 4, constructs simple
-    rank-r counterexamples G_{4, 6, p} + U_{r-4, r-4} with arbitrarily small log-concavity ratio.
+    Complete end-to-end formalization settling log-concavity of the diagonal second chain characteristic
+    polynomial chi_M^2(t, t) of finite matroids with the exact sharp rank threshold. Proves that chi_M^2(t,
+    t) is strictly sign-alternating and log-concave for every finite matroid of rank <= 3 (strictly log-concave
+    for ranks 2 and 3, including matroids with loops or parallel elements), and disproves log-concavity
+    in every rank r >= 4. At minimal rank 4, constructs the simple, Tutte 3-connected MRD-coalescence
+    matroids G_{4, 6, q} via q-linearized rank-2 MRD codes over F_{q^3} (sharp minimal prime-power witness
+    q = 27 = 3^3 over F_{27} with 14,920,471 elements, and arbitrarily large prime witnesses q = p with
+    log-concavity ratio (coeff 2)^2 / (coeff 1 * coeff 3) < 1 / C for any C). In every rank r >= 4, constructs
+    simple rank-r counterexamples G_{4, 6, p} + U_{r-4, r-4} with arbitrarily small log-concavity ratio.
+    An elementary U_{2,3} calibration check (`chi2DiagPoly_u23_calibration`) is retained as an ancillary
+    check in Solution modules rather than a selected result. Novelty is stated relative to Conjecture
+    4.7 in Lazzaro-Wakefield-Weiss (arXiv:2508.04789) and the cited papers; broader priority across the
+    wider literature is left open.
   authors:
-    - "Jacob (@Jac0xb)"
-  license: "Apache-2.0"
+  - Jacob (@Jac0xb)
+  license: Apache-2.0
   responsible_maintainers:
-    - "Jacob (@Jac0xb)"
-
+  - Jacob (@Jac0xb)
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05B35", "05C31"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05B35
+  - 05C31
 sources:
-  - title: "Disproof of Lazzaro-Wakefield-Weiss Conjecture 4.7 and Exact Rank Threshold for Log-Concavity of chi_M^2(t, t)"
-    type: "original-proof"
-    relationship: "other"
-    note: "AI-assisted mathematical proof, counterexample construction, and Lean 4 formalization under human oversight."
-  - title: "Chain characteristic polynomials of matroids"
-    authors: ["Gary Lazzaro", "Max Wakefield", "Jason Weiss"]
-    year: 2025
-    location: "https://arxiv.org/abs/2508.04789"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Introduces the k-th chain characteristic polynomial chi_M^k and Conjecture 4.7 on
-      log-concavity of chi_M^2(t, t).
-  - title: "Chain Tutte polynomials"
-    authors: ["Max Wakefield"]
-    year: 2026
-    location: "https://arxiv.org/abs/2305.02874"
-    type: "paper"
-    relationship: "background"
-    note: "Electron. J. Combin. 33 (2026), Issue 2, Paper No. P2.21."
-  - title: "Chow polynomials and chain polynomials of matroids are not log-concave"
-    authors: ["Gergely Berczi", "Basile Coron", "Christopher Eur", "Shiyue Li"]
-    year: 2026
-    location: "https://arxiv.org/abs/2610.17135"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Introduces the hyperplane-coalescence framework used to construct G_{4, 6, q}; BCEL treats
-      Chow and chain polynomials (f-polynomials of order complexes), not chi_M^2(t, t).
-
-
+- title: >-
+    Disproof of Lazzaro-Wakefield-Weiss Conjecture 4.7 and Exact Rank Threshold for Log-Concavity of chi_M^2(t,
+    t)
+  type: original-proof
+  relationship: other
+  note: >-
+    AI-assisted mathematical proof, counterexample construction, and Lean 4 formalization under human
+    oversight.
+- title: Chain characteristic polynomials of matroids
+  authors:
+  - Gary Lazzaro
+  - Max Wakefield
+  - Jason Weiss
+  year: 2025
+  location: https://arxiv.org/abs/2508.04789
+  type: paper
+  relationship: background
+  note: >-
+    Introduces the k-th chain characteristic polynomial chi_M^k and Conjecture 4.7 on log-concavity of
+    chi_M^2(t, t).
+- title: Chain Tutte polynomials
+  authors:
+  - Max Wakefield
+  year: 2026
+  location: https://arxiv.org/abs/2305.02874
+  type: paper
+  relationship: background
+  note: Electron. J. Combin. 33 (2026), Issue 2, Paper No. P2.21.
+- title: Chow polynomials and chain polynomials of matroids are not log-concave
+  authors:
+  - Gergely Berczi
+  - Basile Coron
+  - Christopher Eur
+  - Shiyue Li
+  year: 2026
+  location: https://arxiv.org/abs/2610.17135
+  type: paper
+  relationship: background
+  note: >-
+    Introduces the hyperplane-coalescence framework used to construct G_{4, 6, q}; BCEL treats Chow and
+    chain polynomials (f-polynomials of order complexes), not chi_M^2(t, t).
 related_formalizations: []
-
 status:
   scope: >-
-    Complete end-to-end formalization from Whitney-Oxley rank axioms on Finset alpha and literal
-    subset-chain Definition 1.1 of chi2DiagPoly (no flat-lattice shortcuts in Challenge.lean):
-    proves the flat-lattice Mobius representation (Lemma 3.1, including matroids with loops),
-    exact calibration on U_{2, 3}, universal rank 0..4 formulas, Gram-positivity de Bruijn-Erdos
-    inequality and rank <= 3 (strict) log-concavity, cubic field extension Ext3 and q-linearized
-    rank-2 MRD code partition, Grassmannian q-binomial counts, Tutte 3-connected rank-4 matroids
-    G_{4, 6, q} with exact 6-scaled flag f-vector polynomials, Turan failure for all q >= 26
-    (minimal prime-power witness q = 27 = 3^3), arbitrarily small rank-4 log-concavity ratio, and
-    direct-sum multiplicativity yielding simple rank-r counterexamples for all r >= 4.
+    Complete end-to-end formalization from Whitney-Oxley rank axioms on Finset alpha and literal subset-chain
+    Definition 1.1 of chi2DiagPoly (no flat-lattice shortcuts in Challenge.lean): proves the flat-lattice
+    Mobius representation (Lemma 3.1, including matroids with loops), universal rank 0..4 formulas, Gram-positivity
+    de Bruijn-Erdos inequality and rank <= 3 (strict) log-concavity, cubic field extension Ext3 and q-linearized
+    rank-2 MRD code partition, Grassmannian q-binomial counts, Tutte 3-connected rank-4 matroids G_{4,
+    6, q} with exact 6-scaled flag f-vector polynomials, Turan failure for all q >= 26 (minimal prime-power
+    witness q = 27 = 3^3), arbitrarily small rank-4 log-concavity ratio, and direct-sum multiplicativity
+    yielding simple rank-r counterexamples for all r >= 4.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["AI-assisted (LLM)"]
-      framework: "Automated theorem proving workflow"
-      tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
+  - method: agent
+    models:
+    - AI-assisted (LLM)
+    framework: Automated theorem proving workflow
+    tool_setup: AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib.
   notes: >-
-    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb).
-    Checked locally prior to submission with `lake build` and `lake comparator --config
-    comparator.json --paranoid`; authoritative build, warning, and kernel verification results for
-    this commit are recorded in Palomar's mechanical verification report.
+    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb). Checked
+    locally prior to submission with `lake build` and `lake comparator --config comparator.json --paranoid`;
+    authoritative build, warning, and kernel verification results for this commit are recorded in Palomar's
+    mechanical verification report.
 fidelity:
   divergences: >-
-    None known relative to Definition 1.1 (subset-chain formula for chi_M^2(t, t)), Whitney-Oxley
-    rank axioms on Finset alpha, and Oxley's Tutte 3-connectivity (`IsThreeConnected`). Note that
-    G_{4, 6, q} is constructed as a general finite matroid (not proved representable).
+    None known relative to Definition 1.1 (subset-chain formula for chi_M^2(t, t)), Whitney-Oxley rank
+    axioms on Finset alpha, and Oxley's Tutte 3-connectivity (`IsThreeConnected`). Note that G_{4, 6,
+    q} is constructed as a general finite matroid (not proved representable).
 review:
-  status: "self-assessed"
-  reviewers: ["Jacob (@Jac0xb)"]
+  status: self-assessed
+  reviewers:
+  - Jacob (@Jac0xb)
   notes: >-
-    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to
-    submission. Verified locally with `lake build` and `lake comparator --config comparator.json
-    --paranoid` (permitted axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or
-    `native_decide` in Solution modules); authoritative build, warning, and kernel checks for this
-    commit are recorded in Palomar's mechanical verification report.
+    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to submission.
+    Verified locally with `lake build` and `lake comparator --config comparator.json --paranoid` (permitted
+    axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or `native_decide` in Solution
+    modules); authoritative build, warning, and kernel checks for this commit are recorded in Palomar's
+    mechanical verification report.
 alignment:
-  namespace: "LwwConj47"
+  namespace: LwwConj47
   statements:
-    - source: "Calibration on U_{2,3}: chi_{U_{2,3}}^2(t, t) = 1 - 3t + 5t^2 - 3t^3 + t^4"
-      lean: "LwwConj47.chi2DiagPoly_u23_calibration"
-      module: "Challenge"
-      status: "proved"
-      note: "Exact polynomial identity from literal subset-chain Definition 1.1."
-    - source: "Theorem 1 (part 1): chi_M^2(t, t) is sign-alternating and log-concave for all finite matroids of rank <= 3"
-      lean: "LwwConj47.chi2DiagPoly_logConcave_of_rank_le_three"
-      module: "Challenge"
-      status: "proved"
-      note: "Holds for all finite matroids of rank <= 3 (including loops, parallel elements, and empty ground set)."
-    - source: "Theorem 1 (part 2): chi_M^2(t, t) is strictly log-concave for all finite matroids of rank 2 or 3"
-      lean: "LwwConj47.chi2DiagPoly_strictly_logConcave_of_rank_two_three"
-      module: "Challenge"
-      status: "proved"
-      note: "Strict interior Turan inequalities for 1 <= k < 2 * M.rank when 2 <= M.rank <= 3."
-    - source: "Theorem 2a: Disproof at minimal rank 4 via simple 3-connected G_{4, 6, 27} over F_{27}"
-      lean: "LwwConj47.exists_simple_threeConnected_rank4_chi2_not_logConcave"
-      module: "Challenge"
-      status: "proved"
-      note: "Sharp minimal prime-power witness q = 27 = 3^3 with (coeff 2)^2 < coeff 1 * coeff 3."
-    - source: "Theorem 2b: Arbitrarily large simple 3-connected rank-4 counterexamples with ratio < 1/C"
-      lean: "LwwConj47.rank4_chi2_logConcavity_ratio_arbitrarily_small"
-      module: "Challenge"
-      status: "proved"
-      note: "Witnessed by G_{4, 6, p} for primes p >= max(26, N, 134*C + 1)."
-    - source: "Theorem 3: Simple rank-r counterexamples with ratio < 1/C for every rank r >= 4"
-      lean: "LwwConj47.exists_simple_rank_ge_four_chi2_not_logConcave"
-      module: "Challenge"
-      status: "proved"
-      note: "Witnessed by the simple coloop lift G_{4, 6, p} + U_{r-4, r-4} with chi2DiagPoly multiplicativity."
-
-acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron)."
+  - source: >-
+      Theorem 1 (part 1): chi_M^2(t, t) is sign-alternating and log-concave for all finite matroids of
+      rank <= 3
+    lean: LwwConj47.chi2DiagPoly_logConcave_of_rank_le_three
+    module: Challenge
+    status: proved
+    note: >-
+      Holds for all finite matroids of rank <= 3 (including loops, parallel elements, and empty ground
+      set).
+  - source: 'Theorem 1 (part 2): chi_M^2(t, t) is strictly log-concave for all finite matroids of rank
+      2 or 3'
+    lean: LwwConj47.chi2DiagPoly_strictly_logConcave_of_rank_two_three
+    module: Challenge
+    status: proved
+    note: Strict interior Turan inequalities for 1 <= k < 2 * M.rank when 2 <= M.rank <= 3.
+  - source: 'Theorem 2a: Disproof at minimal rank 4 via simple 3-connected G_{4, 6, 27} over F_{27}'
+    lean: LwwConj47.exists_simple_threeConnected_rank4_chi2_not_logConcave
+    module: Challenge
+    status: proved
+    note: Sharp minimal prime-power witness q = 27 = 3^3 with (coeff 2)^2 < coeff 1 * coeff 3.
+  - source: 'Theorem 2b: Arbitrarily large simple 3-connected rank-4 counterexamples with ratio < 1/C'
+    lean: LwwConj47.rank4_chi2_logConcavity_ratio_arbitrarily_small
+    module: Challenge
+    status: proved
+    note: Witnessed by G_{4, 6, p} for primes p >= max(26, N, 134*C + 1).
+  - source: 'Theorem 3: Simple rank-r counterexamples with ratio < 1/C for every rank r >= 4'
+    lean: LwwConj47.exists_simple_rank_ge_four_chi2_not_logConcave
+    module: Challenge
+    status: proved
+    note: Witnessed by the simple coloop lift G_{4, 6, p} + U_{r-4, r-4} with chi2DiagPoly multiplicativity.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron).
